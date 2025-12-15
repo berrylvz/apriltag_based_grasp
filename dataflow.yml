@@ -1,0 +1,25 @@
+nodes: 
+  - id: realsense
+    path: realsense.py
+    inputs:
+      tick: dora/timer/millis/50
+    outputs:
+      - img
+    
+  - id: apriltag
+    path: apriltag.py
+    inputs:
+      img: realsense/img
+    outputs:
+      - tag
+  
+  - id: visualization
+    path: visualization.py
+    inputs:
+      img: realsense/img
+
+  - id: grasp
+    path: grasp.py
+    inputs:
+      tag: apriltag/tag
+      
